@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مختبر الالكتروليتات التفاعلي</title>
+<meta name="claude:search" content="موقع عربي تفاعلي لتجربة التوصيل الكهربائي للمحاليل. يختار المستخدم محلولاً ويغير التركيز والحرارة ويشاهد المصباح وحركة الأيونات، ثم يحل اختباراً قصيراً. محاكاة مختبر كيمياء للالكتروليتات.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f8;--panel:#fff;--ink:#1c2145;--mute:#555d80;--accent:#c2185b;--line:#c5cbe6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12142a;--panel:#1c1f3d;--ink:#edefff;--mute:#aab1d6;--accent:#ff6fa3;--line:#383e6b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12142a;--panel:#1c1f3d;--ink:#edefff;--mute:#aab1d6;--accent:#ff6fa3;--line:#383e6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Cairo,Tahoma,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}
+h1{font-size:1.8rem;color:var(--accent);margin:8px 0;line-height:1.4}
+h2{font-size:1.25rem;margin:32px 0 8px;border-bottom:2px solid var(--line)}
+.box{background:var(--panel);border-radius:14px;padding:14px;border:1px solid var(--line)}
+button{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer}
+button.on{border-color:var(--accent);color:var(--accent);font-weight:800}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+canvas{width:100%;display:block;background:#171b3a;border-radius:10px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+meter{width:100%;height:20px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:480px}
+td,th{border:1px solid var(--line);padding:6px;text-align:center}
+.q button{display:block;width:100%;text-align:right;margin:5px 0}
+.mute{color:var(--mute);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>هل يوصل المحلول الكهرباء؟</h1>
+<p>الالكتروليت مادة تعطي أيونات عند ذوبانها في مذيب مستقطب كالماء (أو عند انصهارها إن كانت أيونية)، فيصبح السائل موصلاً للتيار. اختر محلولاً وأغلق الدائرة وراقب المصباح.</p>
+
+<section class="box" aria-label="المحاكاة">
+<div class="row" id="tabs"></div>
+<canvas id="c" width="600" height="520" aria-label="رسم الدائرة والجسيمات"></canvas>
+<div class="row"><button id="sw">أغلق الدائرة</button></div>
+<label>التركيز: <b id="cv"></b><input type="range" id="conc" min="0" max="1" step="0.05" value="0.5"></label>
+<label>الحرارة: <b id="tv"></b><input type="range" id="temp" min="10" max="80" value="25"></label>
+<div>التوصيل النسبي (تقريبي)<meter id="m" min="0" max="100"></meter></div>
+<p id="info" aria-live="polite"></p>
+<p class="mute" id="legend"></p>
+<p class="mute">المحاكاة توضيحية: الأعداد والسطوع ليست قياسات حقيقية.</p>
+</section>
+
+<h2>شرح التجربة</h2>
+<h3>الهدف</h3>
+<p>مقارنة قابلية ثلاثة محاليل على توصيل التيار الكهربائي، وتصنيفها إلى الكتروليت قوي وضعيف وغير الكتروليت.</p>
+<h3>الفكرة العلمية</h3>
+<p>التيار في الأسلاك تنقله الإلكترونات، أما في المحلول فتنقله الأيونات. الدائرة فيها فجوة بين القطبين، ولا يمر التيار إلا إذا احتوى السائل على أيونات حرة الحركة. وكلما زاد عدد الأيونات زاد التيار غالباً، فاشتدت إضاءة المصباح.</p>
+<h3>ماذا يحدث عند إغلاق الدائرة؟</h3>
+<p>تتحرك الأيونات الموجبة نحو القطب السالب (المهبط)، وتتحرك الأيونات السالبة نحو القطب الموجب (المصعد). وعند سطحي القطبين تحدث تفاعلات تنتقل فيها الإلكترونات، فتكتمل الدائرة. لذلك قد تلاحظ فقاعات غاز على الأقطاب.</p>
+<h3>تفسير النتائج</h3>
+<p><b>(أ) كرومات البوتاسيوم:</b> ملح أيوني يتفكك كلياً في الماء، وكل وحدة منه تعطي ثلاثة أيونات، فيضيء المصباح بسطوع. لون المحلول الأصفر سببه أيون الكرومات.</p>
+<p><b>(ب) حامض الخليك:</b> حامض ضعيف لا يتأين منه إلا نحو 1% في محلول تركيزه 0.1 مولاري، ويبقى معظمه جزيئات متعادلة، فتكون الإضاءة خافتة.</p>
+<p><b>(ج) السكر:</b> تنتشر جزيئاته بين جزيئات الماء دون أن تتأين، فلا يوجد ما ينقل الشحنة ولا يضيء المصباح.</p>
+<h3>الاستنتاج</h3>
+<p>الذوبان وحده لا يكفي لتوصيل الكهرباء، بل يجب أن تنتج المادة أيونات. ولمقارنة عادلة نستعمل التركيز المولاري نفسه وحجم المحلول نفسه والمسافة نفسها بين القطبين ودرجة الحرارة نفسها.</p>
+
+<h2>المواد والأدوات</h2>
+<ul>
+<li>ثلاثة كؤوس زجاجية سعة 250 مل، وماء مقطر.</li>
+<li>كرومات البوتاسيوم K₂CrO₄ (يحضره المدرس فقط)، أو ملح الطعام NaCl كبديل آمن.</li>
+<li>حامض الخليك CH₃COOH مخفف (الخل الأبيض يكفي).</li>
+<li>سكر المائدة C₁₂H₂₂O₁₁.</li>
+<li>قطبان من الكرافيت، وأسلاك توصيل مع مشابك.</li>
+<li>بطارية 9 فولت، ومصباح LED مع مقاومة 470 أوم (أو مقياس تيار).</li>
+<li>مفتاح كهربائي، وساق تحريك، وملعقة، وميزان.</li>
+<li>نظارات واقية وقفازات ومعطف مختبر.</li>
+</ul>
+
+<h2>خطوات العمل</h2>
+<ol>
+<li>ضع 100 مل من الماء المقطر في كل كأس.</li>
+<li>أذب في كل كأس مادة واحدة، واكتب اسمها على الكأس.</li>
+<li>صل البطارية والمفتاح والمقاومة والمصباح والقطبين على التوالي.</li>
+<li>اغمر القطبين في المحلول دون أن يتلامسا، ثم أغلق الدائرة.</li>
+<li>سجل شدة إضاءة المصباح، ثم افتح الدائرة.</li>
+<li>اغسل القطبين بالماء المقطر قبل الانتقال إلى الكأس التالي.</li>
+</ol>
+
+<div class="box"><b>⚠️ السلامة</b><br>لا تستعمل كهرباء المنزل أبداً. كرومات البوتاسيوم سامة ومسرطنة: لا تلمسها ولا تستنشق مسحوقها ولا تسكبها في المغسلة، بل تُجمع كنفايات خطرة.</div>
+
+<h2>المشاهدات والاستنتاج</h2>
+<div class="tw"><table>
+<tr><th>الكأس</th><th>المادة</th><th>المصباح</th><th>التصنيف</th></tr>
+<tr><td>أ</td><td>K₂CrO₄</td><td>ساطع</td><td>الكتروليت قوي</td></tr>
+<tr><td>ب</td><td>CH₃COOH</td><td>خافت</td><td>الكتروليت ضعيف</td></tr>
+<tr><td>ج</td><td>سكر</td><td>لا يضيء</td><td>غير الكتروليت</td></tr>
+</table></div>
+<p>K₂CrO₄ → 2K⁺ + CrO₄²⁻ (تأين تام)<br>CH₃COOH ⇌ CH₃COO⁻ + H⁺ (تأين جزئي)<br>السكر يذوب على شكل جزيئات متعادلة ولا يتأين، رغم أنه مركب مستقطب.</p>
+
+<h2>سمات الالكتروليتات</h2>
+<ul>
+<li>توصل التيار وهي منصهرة أو مذابة في مذيب مستقطب.</li>
+<li>محاليلها متعادلة كهربائياً: مجموع الشحنات يساوي صفراً.</li>
+<li>محاليلها تحتوي على أيونات موجبة (Cations) وسالبة (Anions).</li>
+<li>يعتمد توصيلها على طبيعة الأيونات وتركيزها ودرجة الحرارة.</li>
+</ul>
+
+<h2>اختبر فهمك</h2>
+<div id="quiz"></div>
+<p id="score" aria-live="polite"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const S=[
+{n:'(أ) كرومات البوتاسيوم',color:'rgba(240,210,40,.35)',k:1,parts:[['K⁺','#8d6bd6',1,2],['CrO₄²⁻','#e8890c',-1,1]],t:'الكتروليت قوي: يتأين كلياً، فتكثر الأيونات ويسطع المصباح.',l:'لكل أيون كرومات سالب (2−) أيونا بوتاسيوم موجبان.'},
+{n:'(ب) حامض الخليك',color:'rgba(190,220,255,.18)',k:.25,parts:[['CH₃COOH','#7d849c',0,5],['H⁺','#e0447c',1,1],['CH₃COO⁻','#2f9e8f',-1,1]],t:'الكتروليت ضعيف: يتأين جزء قليل فقط، فتكون الإضاءة خافتة.',l:'معظم الجسيمات جزيئات غير متأينة (نسبة الأيونات في الرسم مكبرة).'},
+{n:'(ج) محلول السكر',color:'rgba(190,220,255,.18)',k:0,parts:[['سكر','#9aa0b5',0,6]],t:'غير الكتروليت: لا توجد أيونات تنقل الشحنة، فلا يضيء المصباح.',l:'جزيئات السكر متعادلة، فلا تنجذب إلى أي قطب.'}];
+let cur=0,on=false,P=[];
+const cv=$('c'),x=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const conc=()=>+$('conc').value, temp=()=>+$('temp').value;
+function level(){
+ const c=conc(),s=S[cur];
+ const f=cur===1?Math.sqrt(c):c;
+ return Math.min(100,s.k*f*(1+.02*(temp()-25))*100);
+}
+function build(){
+ P=[];
+ const groups=Math.round(conc()*8);
+ for(let g=0;g<groups;g++)S[cur].parts.forEach(([name,col,q,num])=>{
+  for(let i=0;i<num;i++)P.push({name,col,q,x:80+Math.random()*440,y:240+Math.random()*240,vx:Math.random()-.5,vy:Math.random()-.5});
+ });
+}
+function update(){
+ $('cv').textContent=Math.round(conc()*100)+'%';
+ $('tv').textContent=temp()+'°م';
+ $('m').value=level();
+ $('info').textContent=conc()?S[cur].t:'ماء نقي تقريباً: أيوناته قليلة جداً فلا يضيء المصباح.';
+ $('legend').textContent=S[cur].l;
+ $('sw').textContent=on?'افتح الدائرة':'أغلق الدائرة';
+ $('sw').className=on?'on':'';
+ [...$('tabs').children].forEach((b,i)=>{b.className=i===cur?'on':'';b.setAttribute('aria-pressed',i===cur)});
+ if(still)draw();
+}
+function rect(a,b,w,h,c){x.fillStyle=c;x.fillRect(a,b,w,h)}
+function dot(a,b,r,c){x.fillStyle=c;x.beginPath();x.arc(a,b,r,0,7);x.fill()}
+function text(t,a,b,s=18,c='#fff'){x.fillStyle=c;x.font=s+'px Cairo,Tahoma';x.textAlign='center';x.fillText(t,a,b)}
+function draw(){
+ x.clearRect(0,0,600,520);
+ const L=on?level()/100:0;
+ x.strokeStyle='#c9a24b';x.lineWidth=4;x.beginPath();
+ x.moveTo(150,260);x.lineTo(150,80);x.lineTo(275,80);
+ x.moveTo(325,80);x.lineTo(450,80);x.lineTo(450,260);x.stroke();
+ if(L){const g=x.createRadialGradient(300,70,5,300,70,60+L*90);g.addColorStop(0,`rgba(255,230,120,${.25+L*.75})`);g.addColorStop(1,'rgba(255,230,120,0)');dot(300,70,150,g)}
+ dot(300,70,34,L?`rgba(255,240,160,${.3+L*.7})`:'#3b4170');
+ rect(278,100,44,22,'#9a8250');
+ rect(65,200,470,300,S[cur].color);
+ x.strokeStyle='#cfd6ff';x.strokeRect(65,180,470,320);
+ rect(138,160,24,280,'#6b7088');rect(438,160,24,280,'#6b7088');
+ text('− المهبط',150,150);text('+ المصعد',450,150);
+ for(const p of P){
+  if(!still){
+   const h=.5+temp()/50;
+   p.x+=p.vx*h+(on?-p.q*.8:0);p.y+=p.vy*h;
+   if(p.x<80||p.x>520){p.vx*=-1;p.x=Math.max(80,Math.min(520,p.x));
+    // إعادة الأيون من الجهة الأخرى للحفاظ على حركة مستمرة
+    if(on&&p.q)p.x=200+Math.random()*200}
+   if(p.y<215||p.y>485){p.vy*=-1;p.y=Math.max(215,Math.min(485,p.y))}
+  }
+  dot(p.x,p.y,p.q?13:15,p.col);
+  text(p.q>0?'+':p.q<0?'−':'',p.x,p.y+6,20);
+  text(p.name,p.x,p.y+29,13);
+ }
+}
+function loop(){draw();requestAnimationFrame(loop)}
+S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.n;b.onclick=()=>{cur=i;build();update()};$('tabs').append(b)});
+$('sw').onclick=()=>{on=!on;update()};
+$('conc').oninput=()=>{build();update()};
+$('temp').oninput=update;
+const Q=[
+['أي محلول لا يضيء المصباح؟',['السكر','كرومات البوتاسيوم','حامض الخليك'],0],
+['لماذا إضاءة حامض الخليك خافتة؟',['لأنه لا يذوب','لأنه يتأين جزئياً','لأنه متأين كلياً'],1],
+['محصلة الشحنة في المحلول الالكتروليتي:',['موجبة','سالبة','صفر'],2],
+['ما الذي ينقل التيار داخل المحلول؟',['الأيونات','جزيئات الماء المتعادلة','جزيئات السكر'],0]];
+let score=0,done=0;
+Q.forEach(([q,opts,a])=>{
+ const d=document.createElement('div');d.className='q box';d.style.marginBottom='10px';d.innerHTML='<b>'+q+'</b>';
+ opts.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{
+  [...d.querySelectorAll('button')].forEach((e,j)=>{e.disabled=true;if(j===a)e.textContent+=' ✅'});
+  if(i===a)score++;else b.textContent+=' ❌';
+  if(++done===Q.length)$('score').textContent=`نتيجتك: ${score} من ${Q.length}`;
+ };d.append(b)});
+ $('quiz').append(d);
+});
+build();update();if(!still)loop();else $('sw').addEventListener('click',draw);
+</script>
+</body>
+</html>
